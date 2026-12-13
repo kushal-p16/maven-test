@@ -63,7 +63,7 @@ pipeline {
                     bat '''
                         @echo off
                         echo Logging in to Docker Hub...
-                        powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$env:DOCKER_PASSWORD | docker login --username $env:DOCKER_USERNAME --password-stdin; exit$LASTEXITCODE"
+                        powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$env:DOCKER_PASSWORD | docker login --username $env:DOCKER_USERNAME --password-stdin; exit $LASTEXITCODE"
                         if errorlevel 1 exit /b 1
                         echo.
                         echo Pushing build-number image...
@@ -90,3 +90,12 @@ pipeline {
             }
         }
     }
+    post {
+        success {
+            echo 'Build, SonarQube analysis, and Docker push completed!'
+        }
+        failure {
+            echo 'Pipeline failed. Check Console Output.'
+        }
+    }
+}
